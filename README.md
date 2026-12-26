@@ -1,12 +1,30 @@
-# TypeFlip
+# TypeFlip — Fix text typed with the wrong keyboard layout on Windows
 
 <a href="https://sajadp.github.io/TypeFlip/watch.html"><img src="docs/preview.gif" width="100%" alt="Select sghl and press Ctrl + Space to get سلام"></a>
 
 [⛶ Watch full screen](https://sajadp.github.io/TypeFlip/watch.html) · [▶ تماشای ویدیوی فارسی · ۱۶ ثانیه](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4) · [Download for Windows](https://github.com/sajadp/TypeFlip/releases/download/v1.2.1/TypeFlip-1.2.1.exe)
 
-[فارسی](README.fa.md) · [15-second demo](https://sajadp.github.io/TypeFlip/demo.mp4) · [Release notes](https://github.com/sajadp/TypeFlip/releases/tag/v1.2.1)
+[فارسی](README.fa.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [TypeFlip product page](https://sajadparvaneh.ir/typeflip/) · [Release notes](https://github.com/sajadp/TypeFlip/releases/tag/v1.2.1)
 
-Typed `sghl` while the English keyboard was active? Select it, release **Ctrl + Space**, and TypeFlip replaces it with **سلام**. It maps physical keys between layouts. It does not translate sentences.
+## Typed `sghl` instead of سلام?
+
+TypeFlip is a free, open-source keyboard layout converter for Windows 10 and 11. Select the text you already typed, press **Ctrl + Space** and release both keys. TypeFlip uses the same key positions on the other layout to recover the intended text. It works locally and does not translate words.
+
+## اصلاح متن تایپ‌شده با زبان اشتباه کیبورد در ویندوز
+
+می‌خواستید بنویسید «ساعت چند میای؟» ولی کیبورد روی انگلیسی بود و `shuj ]kn ldhd?` تایپ شد؟ همان متن را انتخاب کنید و **Ctrl + Space** را بزنید. تایپ‌فلیپ متن را در همان کادر به فارسی برمی‌گرداند. اگر موقع نوشتن انگلیسی کیبورد روی فارسی مانده باشد، همین میانبر در جهت عکس هم کار می‌کند.
+
+[معرفی تایپ‌فلیپ در سایت سجاد پروانه](https://sajadparvaneh.ir/typeflip/) · [راهنمای فارسی و انتخاب چیدمان](README.fa.md)
+
+## Keyboard layout examples
+
+| English keys | Intended text | Choose in TypeFlip |
+| --- | --- | --- |
+| `sghl` | سلام | Persian or Persian Standard |
+| `lvpfh` | مرحبا | Arabic 101 |
+| `ghbdtn` | привет | Russian |
+
+Each example also works in reverse. Choose the layout that matches your keyboard. For example, the Persian letter **پ** is on the backslash key in Persian and on **M** in Persian Standard.
 
 ## Start here
 

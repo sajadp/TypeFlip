@@ -1,3 +1,7 @@
+[![TypeFlip • Select, press Ctrl + Space and fix the layout](docs/preview.gif)](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4)
+
+[▶ تماشای ویدیوی فارسی · ۱۶ ثانیه](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4) · [Download for Windows](https://github.com/sajadp/TypeFlip/releases/download/v1.2.1/TypeFlip-1.2.1.exe)
+
 [English](README.md) · [دانلود نسخه ۱.۲.۱](https://github.com/sajadp/TypeFlip/releases/download/v1.2.1/TypeFlip-1.2.1.exe) · [دموی کوتاه](docs/demo.mp4) · [حریم خصوصی](PRIVACY.md) · [GPL-3.0](LICENSE)
 
 # TypeFlip 1.2.1

@@ -1,8 +1,10 @@
 # TypeFlip
 
-[فارسی](README.fa.md) · [Download v1.2.1 for Windows x64](https://github.com/sajadp/TypeFlip/releases/download/v1.2.1/TypeFlip-1.2.1.exe) · [15-second demo](docs/demo.mp4) · [Release notes](https://github.com/sajadp/TypeFlip/releases/tag/v1.2.1)
+[![TypeFlip • Select, press Ctrl + Space and fix the layout](docs/preview.gif)](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4)
 
-![TypeFlip showing sghl converted to سلام](docs/banner.png)
+[▶ تماشای ویدیوی فارسی · ۱۶ ثانیه](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4) · [Download for Windows](https://github.com/sajadp/TypeFlip/releases/download/v1.2.1/TypeFlip-1.2.1.exe)
+
+[فارسی](README.fa.md) · [15-second demo](docs/demo.mp4) · [Release notes](https://github.com/sajadp/TypeFlip/releases/tag/v1.2.1)
 
 Typed `sghl` while the English keyboard was active? Select it, release **Ctrl + Space**, and TypeFlip replaces it with **سلام**. It maps physical keys between layouts. It does not translate sentences.
 

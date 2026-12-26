@@ -1,3 +1,4 @@
+from core.languages import LANGS,LABELS,SAMPLES,system_language,default_layout
 import comtypes
 import sys,os,json,threading,winreg,webbrowser,urllib.request,re,logging
 from pathlib import Path
@@ -10,7 +11,7 @@ from ctypes.wintypes import MSG
 from desktop import u,k,c,P,target,flip
 from core.converter import MAPS,convert
 
-VERSION='1.2.1'
+VERSION='1.3.0'
 ROOT=Path(__file__).resolve().parent
 HOME=Path(os.environ['APPDATA'])/'TypeFlip'
 RUN=r'Software\Microsoft\Windows\CurrentVersion\Run'
@@ -18,14 +19,17 @@ BASE='https://sajadparvaneh.ir/typeflip/'
 KEYS={'Ctrl + Space':(2,32),'Ctrl + Alt + F':(3,70),'Ctrl + Shift + F':(6,70),
       'Alt + Space':(1,32),'Ctrl + Alt + J':(3,74),'Ctrl + Shift + Space':(6,32)}
 MODES=['smart','auto','forward','back']
-DEFAULT=dict(layout='Persian',mode='smart',caps=True,light=False,en=False,notify=True,count=0,key=next(iter(KEYS)))
+SYSTEM=system_language()
+DEFAULT=dict(layout=default_layout(SYSTEM),mode='smart',caps=True,light=False,lang='auto',notify=True,count=0,key=next(iter(KEYS)))
 SMOKE='--smoke' in sys.argv
 
 def config():
     try:
         data=json.loads((HOME/'preferences.json').read_text('utf8'))
+        if 'lang' not in data and data.get('en') is True:
+            data['lang']='en'
         opts={key:data.get(key,val) for key,val in DEFAULT.items()}
-        if all(type(opts[x])==type(DEFAULT[x]) for x in DEFAULT) and opts['layout'] in MAPS and opts['key'] in KEYS and opts['mode'] in MODES:return opts
+        if all(type(opts[x])==type(DEFAULT[x]) for x in DEFAULT) and opts['lang'] in LANGS and opts['layout'] in MAPS and opts['key'] in KEYS and opts['mode'] in MODES:return opts
     except (OSError,ValueError,AttributeError):pass
     return DEFAULT.copy()
 
@@ -70,7 +74,12 @@ class Window(QWidget):
             self.tray.show()
             self.bind(self.o['key'])
 
-    def tr2(self,fa,en):return en if self.o['en'] else fa
+    @property
+    def language(self):
+        return SYSTEM if self.o['lang']=='auto' else self.o['lang']
+    def tr2(self,fa,en):
+        if self.language=='fa':return fa
+        return LABELS.get(en,{}).get(self.language,en)
     def save(self):
         if SMOKE:return
         try:
@@ -89,7 +98,7 @@ class Window(QWidget):
         self.root.addWidget(panel)
         box=QVBoxLayout(panel)
         box.setSpacing(14)
-        self.setLayoutDirection(Qt.LayoutDirection.LeftToRight if self.o['en'] else Qt.LayoutDirection.RightToLeft)
+        self.setLayoutDirection(Qt.LayoutDirection.LeftToRight if self.language not in ('fa','ar') else Qt.LayoutDirection.RightToLeft)
         box.addWidget(QLabel('<span style="font-size:27px;font-weight:700;color:#9183ff">TypeFlip</span>   '+VERSION))
         box.addWidget(QLabel(t('متن را انتخاب کنید و میانبر را بزنید.','Select text and press the shortcut.')))
         self.hot=QComboBox()
@@ -121,7 +130,7 @@ class Window(QWidget):
         combo(t('چیدمان','Layout'),list(MAPS),list(MAPS),'layout')
         combo(t('حالت','Mode'),MODES,[t('هوشمند','Smart'),t('کامل','Full'),t('از انگلیسی','From English'),t('به انگلیسی','To English')],'mode')
         flag(t('اصلاح حروف بزرگ ناخواسته در فارسی','Correct accidental capitals in Persian'),'caps')
-        self.sample=QLineEdit('sghl')
+        self.sample=QLineEdit(SAMPLES[self.o['layout']])
         self.sample.setMaxLength(2048)
         self.out=QLineEdit()
         self.out.setReadOnly(True)
@@ -130,7 +139,7 @@ class Window(QWidget):
         self.sample.textChanged.connect(self.preview)
         self.preview()
         f=page(t('تنظیمات','Settings'))
-        flag('English interface','en')
+        combo(t('زبان','Language'),list(LANGS),list(LANGS.values()),'lang')
         flag(t('پوسته روشن','Light theme'),'light')
         flag(t('نمایش اعلان','Notifications'),'notify')
         cb=QCheckBox(t('اجرای مخفی با ویندوز','Start hidden with Windows'))
@@ -142,6 +151,7 @@ class Window(QWidget):
         self.up.clicked.connect(self.check)
         f.addRow(self.up)
         self.status=QLabel()
+        self.status.setWordWrap(True)
         box.addWidget(self.status)
         row=QHBoxLayout()
         box.addLayout(row)
@@ -174,9 +184,17 @@ class Window(QWidget):
     def options(self):return {x:self.o[x] for x in ('layout','mode','caps')}
     def preview(self):self.out.setText(convert(self.sample.text(),**self.options()))
     def change(self,name,v):
+        previous=self.sample.text()
+        example=previous==SAMPLES[self.o['layout']]
         self.o[name]=v
         self.save()
-        if name=='en':self.build()
+        if name=='lang':
+            self.build()
+            self.sample.setText(previous)
+            self.adjustSize()
+        elif name=='layout' and example:
+            self.sample.setText(SAMPLES[v])
+            self.preview()
         elif name=='light':self.theme()
         else:self.preview()
     def autorun(self,box,on):
@@ -253,9 +271,12 @@ class Window(QWidget):
         self.up.setEnabled(False)
         def work():
             try:
-                with urllib.request.urlopen(BASE+'version.json',timeout=6) as r:
-                    if r.url!=BASE+'version.json':raise ValueError
-                    value=update(json.loads(r.read(16384)))
+                endpoint='https://api.github.com/repos/sajadp/TypeFlip/releases/latest'
+                with urllib.request.urlopen(endpoint,timeout=8) as r:
+                    if r.url!=endpoint:raise ValueError
+                    tag=json.loads(r.read(262144))['tag_name']
+                    value=update({'version':tag.removeprefix('v')})
+                    if value:value='https://github.com/sajadp/TypeFlip/releases/latest'
             except Exception:value='error'
             self.checked.emit(value)
         threading.Thread(target=work,daemon=True).start()
@@ -270,7 +291,7 @@ class Window(QWidget):
         self.activateWindow()
     def closeEvent(self,e):
         e.ignore()
-        self.sample.setText('sghl')
+        self.sample.setText(SAMPLES[self.o['layout']])
         self.hide()
     def quit(self):
         if self.busy:QTimer.singleShot(200,self.quit)
@@ -299,11 +320,18 @@ def main():
             if win.active:break
         assert win.active
         win.unbind()
-        win.o=DEFAULT.copy()
+        win.o=dict(DEFAULT,layout='Persian')
         win.build()
         app.processEvents()
         assert win.out.text()=='سلام' and not win.windowIcon().isNull()
-        win.change('en',True)
+        for lang in LANGS:
+            win.change('lang',lang)
+            app.processEvents()
+            assert win.out.text()=='سلام'
+        win.change('layout','Turkish Q')
+        assert win.out.text()=='ışık'
+        win.change('layout','Turkish F')
+        assert win.out.text()=='merhaba'
         win.change('light',True)
         win.toggle()
         win.close()

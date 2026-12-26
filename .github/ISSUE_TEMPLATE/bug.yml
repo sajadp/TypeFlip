@@ -1,0 +1,31 @@
+name: Layout or application bug
+description: Report a conversion or shortcut problem with synthetic text.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use made-up text. Do not include passwords, personal messages, clipboard dumps or private screenshots."
+  - type: input
+    id: version
+    attributes:
+      label: TypeFlip and Windows versions
+      placeholder: "1.3.0, Windows 11 x64"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Destination application and version
+  - type: input
+    id: layout
+    attributes:
+      label: Windows layout, TypeFlip layout and conversion mode
+      placeholder: "Turkish F, From English"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, example input, expected result and actual result
+    validations:
+      required: true

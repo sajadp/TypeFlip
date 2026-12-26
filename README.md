@@ -2,9 +2,11 @@
 
 <a href="https://sajadp.github.io/TypeFlip/watch.html"><img src="docs/preview.gif" width="100%" alt="Select sghl and press Ctrl + Space to get سلام"></a>
 
-[⛶ Watch full screen](https://sajadp.github.io/TypeFlip/watch.html) · [▶ تماشای ویدیوی فارسی · ۱۶ ثانیه](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4) · [Download for Windows](https://github.com/sajadp/TypeFlip/releases/download/v1.2.1/TypeFlip-1.2.1.exe)
+[⛶ Watch full screen](https://sajadp.github.io/TypeFlip/watch.html) · [▶ تماشای ویدیوی فارسی · ۱۶ ثانیه](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4) · [Download for Windows](https://github.com/sajadp/TypeFlip/releases/download/v1.3.0/TypeFlip-1.3.0.exe)
 
-[فارسی](README.fa.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [TypeFlip product page](https://sajadparvaneh.ir/typeflip/) · [Release notes](https://github.com/sajadp/TypeFlip/releases/tag/v1.2.1)
+[فارسی](README.fa.md) · [العربية](README.ar.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [TypeFlip product page](https://sajadparvaneh.ir/typeflip/) · [Release notes](https://github.com/sajadp/TypeFlip/releases/tag/v1.3.0)
+
+[![GitHub release asset downloads](https://img.shields.io/github/downloads/sajadp/TypeFlip/total?label=release%20asset%20downloads)](https://github.com/sajadp/TypeFlip/releases) · [English website](https://sajadp.github.io/TypeFlip/) · [Discussions](https://github.com/sajadp/TypeFlip/discussions) · [Press kit](https://github.com/sajadp/TypeFlip/releases/download/v1.3.0/TypeFlip-1.3.0-Press-Kit.zip)
 
 ## Typed `sghl` instead of سلام?
 
@@ -23,13 +25,18 @@ TypeFlip is a free, open-source keyboard layout converter for Windows 10 and 11.
 | `sghl` | سلام | Persian or Persian Standard |
 | `lvpfh` | مرحبا | Arabic 101 |
 | `ghbdtn` | привет | Russian |
+| `i;ik` | ışık | Turkish Q |
+| `kduof,f` | merhaba | Turkish F |
+| `ghbdsn` | привіт | Ukrainian |
+| `geia` | γεια | Greek |
+| `akuo` | שלום | Hebrew |
 
-Each example also works in reverse. Choose the layout that matches your keyboard. For example, the Persian letter **پ** is on the backslash key in Persian and on **M** in Persian Standard.
+For reverse Turkish F conversion of ASCII-only words, choose **To English**. For mixed selections use explicit directions. These tables cover printable US key positions and Shift. Dead-key composition, AltGr and extra ISO keys are outside the mapping. Choose the layout that matches your keyboard. For example, the Persian letter **پ** is on the backslash key in Persian and on **M** in Persian Standard.
 
 ## Start here
 
 1. Download the portable EXE on Windows 10 or 11 x64. Exit any older copy from the tray first. The binary is unsigned. Check the SHA-256 against the release before running.
-2. Choose **Persian**, **Persian Standard**, **Arabic 101** or **Russian**. Each pairs with English. Try the preview to confirm your layout. The default interface is Persian. For English, open تنظیمات and enable English interface.
+2. Choose **Persian**, **Persian Standard**, **Arabic 101**, **Russian**, **Turkish Q/F**, **Ukrainian**, **Greek** or **Hebrew**. Each pairs with English. Try the preview to confirm your layout. The interface follows Windows, falling back to English. Override it in Settings → Language (English, Persian, Arabic, Turkish, Russian).
 3. Select editable text, press the shortcut and stay in the same field until the result appears. Use Ctrl + Z immediately in the destination editor to undo if supported.
 
 The shortcut can be changed from the drop-down. Closing the window hides it in the tray. Pause, exit or enable hidden startup from the app.
@@ -42,7 +49,7 @@ The shortcut can be changed from the drop-down. Closing the window hides it in t
 
 ## Compatibility and limits
 
-The v1.2.1 EXE was tested with a short selection in a Word document, the Excel formula bar while editing A1, a local Chrome textarea and Telegram Desktop search. Both directions worked for the Persian example. Whole worksheets, protected documents, mixed formatting and chat message composition were outside those checks.
+The earlier v1.2.1 EXE was tested with a short selection in a Word document, the Excel formula bar while editing A1, a local Chrome textarea and Telegram Desktop search. Both directions worked for the Persian example. The 1.3.0 release was checked with automated layout tests, isolated Windows controls and a packaged UI smoke test. Whole worksheets, protected documents, mixed formatting and chat message composition were outside those checks.
 
 TypeFlip can use Word automation, UI Automation or temporary clipboard changes. Some clipboard formats and large items are unsupported. Plain text paste can change formatting. Avoid terminals, password fields and editors that copy a whole line when nothing is selected. See [Privacy](PRIVACY.md).
 
@@ -61,7 +68,7 @@ python tests/native_event.py
 .\build.bat
 ~~~
 
-The build uses TypeFlip.spec and creates dist/TypeFlip-1.2.1.exe. The installer script in dist is optional and expects the EXE beside it. The experimental Firefox popup in extension has a separate version and fewer conversion rules. Run the desktop app from source with python main.py.
+The build uses TypeFlip.spec and creates dist/TypeFlip-1.3.0.exe. The installer script in dist is optional and expects the EXE beside it. The experimental Firefox popup in extension has a separate version and fewer conversion rules. Run the desktop app from source with python main.py.
 
 ## Project
 

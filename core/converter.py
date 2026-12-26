@@ -13,13 +13,17 @@ def convert(text,layout='Persian',mode='smart',caps=True):
     reverse={v:k for k,v in reversed(list(forward.items()))}
     if layout.startswith('Persian'):
         reverse.update(zip('۰۱۲۳۴۵۶۷۸۹','0123456789'))
+    # Turkish shares the Latin alphabet. Prefer one direction for a
+    # whole selection when distinctive Turkish letters provide evidence.
+    turkish=layout.startswith('Turkish')
+    turkish_back=turkish and any(c in 'ıİşŞğĞüÜçÇöÖ' for c in text)
     def token(m):
         s=m[0]
-        if mode=='smart' and (PROTECTED.fullmatch(s) or s.strip('.,!?():;').lower() in WORDS):
+        if mode=='smart' and (PROTECTED.fullmatch(s) or (not turkish and s.strip('.,!?():;').lower() in WORDS)):
             return s
         if mode=='smart' and re.search('[a-zA-Z]',s) and re.search('[آ-یа-яА-Я]',s):
             return s
-        back=mode=='back' or (mode!='forward' and any(ord(c)>127 and c in reverse for c in s))
+        back=mode=='back' or (mode!='forward' and (turkish_back or any(ord(c)>127 and c in reverse for c in s)))
         if back:
             for a,b in reverse.items():
                 if len(a)>1:s=s.replace(a,b)

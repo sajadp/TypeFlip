@@ -1,0 +1,18 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<meta charset="utf-8">
+<title>TypeFlip</title>
+<style>
+body{width:320px;margin:18px;background:#141629;color:white;font:15px Tahoma,sans-serif}
+h1{color:#ada6ff;font: bold 24px system-ui;margin:0 0 16px}
+textarea,select,button{width:100%;box-sizing:border-box;margin:8px 0 14px;padding:9px;background:#252943;color:white;border:1px solid #77799a;border-radius:8px;font:inherit}
+button{background:#594ac4;cursor:pointer} textarea{resize:vertical}
+@media(prefers-color-scheme:light){body{background:#fff;color:#191931}textarea,select{background:#f3f4fa;color:#161928}h1{color:#4938b0}}</style>
+<h1>TypeFlip</h1>
+<label>چیدمان<select id="layout"></select></label>
+<label>متن اشتباه<textarea id="source" dir="auto" rows="3" placeholder="sghl"></textarea></label>
+<label>نتیجه<textarea id="result" readonly dir="auto" rows="3"></textarea></label>
+<button type="button" id="copy">کپی نتیجه</button>
+<script src="popup.js"></script>
+</html>
+

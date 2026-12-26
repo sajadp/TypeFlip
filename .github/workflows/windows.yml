@@ -1,0 +1,31 @@
+name: Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python tests/isolated_win.py
+      - run: python tests/native_event.py
+      - run: python -m PyInstaller --noconfirm --workpath build/v121 TypeFlip.spec
+      - name: Smoke test packaged executable
+        shell: pwsh
+        run: |
+          $process = Start-Process -FilePath dist/TypeFlip-1.2.1.exe -ArgumentList '--smoke' -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw "Smoke test failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TypeFlip-windows-x64
+          path: dist/TypeFlip-1.2.1.exe
+          if-no-files-found: error

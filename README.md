@@ -1,5 +1,15 @@
 # TypeFlip — Fix text typed with the wrong keyboard layout on Windows
 
+[![WinGet manifest merged](https://img.shields.io/badge/WinGet-manifest%20merged-0078D4)](https://github.com/microsoft/winget-pkgs/pull/518383)
+
+TypeFlip 1.3.0 has been reviewed and merged into the [Microsoft Windows Package Manager community repository](https://github.com/microsoft/winget-pkgs/pull/518383). Once the WinGet catalog has synchronized, install it from PowerShell:
+
+```powershell
+winget install --id SajadParvaneh.TypeFlip --exact --source winget
+```
+
+If the package is not found yet, run `winget source update --name winget` and try again later. The direct download remains available.
+
 <a href="https://sajadp.github.io/TypeFlip/watch.html"><img src="docs/preview.gif" width="100%" alt="Select sghl and press Ctrl + Space to get سلام"></a>
 
 [⛶ Watch full screen](https://sajadp.github.io/TypeFlip/watch.html) · [▶ تماشای ویدیوی فارسی · ۱۶ ثانیه](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4) · [Download for Windows](https://github.com/sajadp/TypeFlip/releases/download/v1.3.0/TypeFlip-1.3.0.exe)

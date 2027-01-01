@@ -1,3 +1,13 @@
+[![WinGet manifest merged](https://img.shields.io/badge/WinGet-manifest%20merged-0078D4)](https://github.com/microsoft/winget-pkgs/pull/518383)
+
+بسته تایپ‌فلیپ ۱.۳.۰ در [مخزن رسمی Windows Package Manager مایکروسافت](https://github.com/microsoft/winget-pkgs/pull/518383) بررسی و ادغام شده است. پس از همگام‌سازی فهرست WinGet، با این دستور در PowerShell نصب کنید:
+
+```powershell
+winget install --id SajadParvaneh.TypeFlip --exact --source winget
+```
+
+اگر هنوز بسته پیدا نشد، `winget source update --name winget` را اجرا کنید و بعداً دوباره امتحان کنید. دانلود مستقیم همچنان در دسترس است.
+
 <a href="https://sajadp.github.io/TypeFlip/watch.html"><img src="docs/preview.gif" width="100%" alt="تبدیل متن اشتباه به سلام با Ctrl + Space"></a>
 
 [⛶ پخش تمام‌صفحه](https://sajadp.github.io/TypeFlip/watch.html) · [▶ تماشای ویدیوی فارسی · ۱۶ ثانیه](https://sajadp.github.io/TypeFlip/TypeFlip-Reel-FA.mp4) · [Download for Windows](https://github.com/sajadp/TypeFlip/releases/download/v1.3.0/TypeFlip-1.3.0.exe)
